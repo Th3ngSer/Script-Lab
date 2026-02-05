@@ -1,0 +1,85 @@
+#!/bin/bash
+# ADVANCED RGB WELCOME ANIMATION
+# Name: PANG LYTHONG
+
+NAME="PANG LYTHONG"
+
+get_datetime() {
+  date "+%A, %d %B %Y | %H:%M:%S"
+}
+
+# ---------- COLORS ----------
+RST="\033[0m"
+BOLD="\033[1m"
+
+COLORS=(
+  "\033[31m" # red
+  "\033[33m" # yellow
+  "\033[32m" # green
+  "\033[36m" # cyan
+  "\033[34m" # blue
+  "\033[35m" # magenta
+)
+
+# ---------- ASCII ART ----------
+WELCOME=(
+"██╗    ██╗███████╗██╗      ██████╗ ██████╗ ███╗   ███╗███████╗"
+"██║    ██║██╔════╝██║     ██╔════╝██╔═══██╗████╗ ████║██╔════╝"
+"██║ █╗ ██║█████╗  ██║     ██║     ██║   ██║██╔████╔██║█████╗  "
+"██║███╗██║██╔══╝  ██║     ██║     ██║   ██║██║╚██╔╝██║██╔══╝  "
+"╚███╔███╔╝███████╗███████╗╚██████╗╚██████╔╝██║ ╚═╝ ██║███████╗"
+" ╚══╝╚══╝ ╚══════╝╚══════╝ ╚═════╝ ╚═════╝ ╚═╝     ╚═╝╚══════╝"
+)
+
+PANG_LYTHONG=(
+"██████╗  █████╗ ███╗   ██╗ ██████╗     ██╗     ██╗   ██╗████████╗██╗  ██╗ ██████╗ ███╗   ██╗ ██████╗ "
+"██╔══██╗██╔══██╗████╗  ██║██╔════╝     ██║     ██║   ██║╚══██╔══╝██║  ██║██╔═══██╗████╗  ██║██╔════╝ "
+"██████╔╝███████║██╔██╗ ██║██║  ███╗    ██║     ██║   ██║   ██║   ███████║██║   ██║██╔██╗ ██║██║  ███╗"
+"██╔═══╝ ██╔══██║██║╚██╗██║██║   ██║    ██║     ██║   ██║   ██║   ██╔══██║██║   ██║██║╚██╗██║██║   ██║"
+"██║     ██║  ██║██║ ╚████║╚██████╔╝    ███████╗╚██████╔╝   ██║   ██║  ██║╚██████╔╝██║ ╚████║╚██████╔╝"
+"╚═╝     ╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝     ╚══════╝ ╚═════╝    ╚═╝   ╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═══╝ ╚═════╝ "
+)
+
+# ---------- UTILS ----------
+clear_screen(){ printf "\033c"; }
+hide_cursor(){ tput civis 2>/dev/null; }
+show_cursor(){ tput cnorm 2>/dev/null; }
+center() {
+  local text="$1"
+  local cols=$(tput cols)
+  printf "%*s%s\n" $(( (cols - ${#text}) / 2 )) "" "$text"
+}
+
+# ---------- ANIMATIONS ----------
+rgb_wave() {
+  local -n arr=$1
+  local offset=$2
+
+  for line in "${arr[@]}"; do
+    local out=""
+    for ((i=0; i<${#line}; i++)); do
+      local ch="${line:$i:1}"
+      local color="${COLORS[$(( (i + offset) % ${#COLORS[@]} ))]}"
+      out+="${color}${ch}${RST}"
+    done
+    center "$BOLD$out"
+  done
+}
+
+# ---------- MAIN ----------
+trap "show_cursor; clear; exit" INT
+hide_cursor
+
+while true; do
+  clear_screen
+  for l in "${WELCOME[@]}"; do
+    center "\033[36m$l${RST}"
+  done
+
+  echo
+  rgb_wave PANG_LYTHONG "$((RANDOM % 6))"
+  echo
+  center "\033[90m$(get_datetime)${RST}"
+
+  sleep 0.15
+done
